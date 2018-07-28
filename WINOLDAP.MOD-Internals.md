@@ -1,6 +1,7 @@
 win32 applicationをLoadModuleで起動してみる
 
 ```c
+//win16
 #include <windows.h>
 #include <stdio.h>
 typedef struct _LOADPARMS {
@@ -43,6 +44,7 @@ WINOLDAP.MODの引数を調べてみたものの組み込みプログラムの�
 WINOLDAP.MODを差し替えて引数を調べる
 
 ```c
+//win16
 #include <windows.h>
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
@@ -59,6 +61,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 20cはPIDではないため内部ハンドル(HGLOBAL16など)かhProcessなどと考えられる
 
 ```c
+//win32
+#include <windows.h>
+#include <winternl.h>
 int main(int argc, char *argv[])
 {
     if (argc != 3)
