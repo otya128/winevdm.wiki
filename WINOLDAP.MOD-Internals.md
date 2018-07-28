@@ -64,6 +64,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 //win32
 #include <windows.h>
 #include <winternl.h>
+#include <psapi.h>
 int main(int argc, char *argv[])
 {
     if (argc != 3)
