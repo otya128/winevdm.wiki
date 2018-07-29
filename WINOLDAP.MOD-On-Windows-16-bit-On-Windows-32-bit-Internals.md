@@ -4,16 +4,16 @@ win32 applicationをLoadModuleで起動してみる
 //win16
 #include <windows.h>
 #include <stdio.h>
-typedef struct _LOADPARMS {
-    WORD      segEnv;         /* child environment  */
-    LPSTR     lpszCmdLine;    /* child command tail */
-    UINT FAR* lpShow;         /* how to show child  */
-    UINT FAR* lpReserved;     /* must be NULL       */
-} LOADPARMS;
+typedef struct _LOADPARMS16 {
+    WORD      segEnv;
+    LPSTR     lpszCmdLine;
+    UINT FAR* lpShow;
+    UINT FAR* lpReserved;
+} LOADPARMS16;
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
     hInstance;hPrevInstance;lpCmdLine;nCmdShow;
-    LOADPARMS params;
+    LOADPARMS16 params;
     char buffer[200];
     char buf2[1000] = {0};
     UINT show[2];
