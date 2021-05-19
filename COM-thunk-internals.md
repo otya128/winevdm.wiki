@@ -5,6 +5,20 @@ IDAでC header作ろうとしたけどなんかおかしいので[cvdump](https:
 
 CoInitializeWOWを呼び出したりすると`IThunkManager::IsIIDRequested`, `IThunkManager::IsCustom3216Proxy`, `IThunkManager::Release`, `OleThunkWOW::GetThunkManager`が呼ばれるのは確認できた
 
+`CoCreateInstance(...,dwContext=CLSCTX_INPROC_SERVER16,...)`を呼ぶと`OleThunkWOW::LoadProcDll`が呼ばれる
+
+bt
+```c++
+OleThunkWOW_LoadProcDll(OleThunkWOW * this=0x50a3a910, const wchar_t * path=0x037fb680, unsigned int * unk1=0x037fb63c, unsigned int * unk2=0x037fb644, unsigned int * unk3=0x037fb648) 行 395	C	シンボルが読み込まれました。
+combase.dll!CClassCache::CDllPathEntry::LoadDll(DLL_INSTANTIATION_PROPERTIES & dip={...}, HRESULT(__stdcall*)(const _GUID &, const _GUID &, void * *) & pfnGetClassObject=0x00000000, HRESULT(__stdcall*)(HSTRING__ *, IActivationFactory * *) & pfnGetActivationFactory=0x00000000, HRESULT(__stdcall*)() & pfnDllCanUnload=0x00000000, HINSTANCE__ * & hDll=0x00000000) 行 2267	C++	非ユーザー コード。シンボルが読み込まれました。
+```
+
+実際のプロトタイプは
+```c
+HRESULT __stdcall LoadProcDll(OleThunkWOW *this, const wchar_t *path, HRESULT(__stdcall**ppfnGetClassObject)(REFCLSID, REFIID, void**), HRESULT(__stdcall**ppfnDllCanUnload)(), HINSTANCE *phDll);
+```
+と推測される
+
 ```c
 /* ole32.pdb */
 OleInitializeWOW(IMalloc *vlpmalloc, OleThunkWOW *lpthk);
