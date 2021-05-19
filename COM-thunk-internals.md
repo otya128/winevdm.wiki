@@ -4,6 +4,13 @@ Windows 10
 IDAでC header作ろうとしたけどなんかおかしいので[cvdump](https://github.com/microsoft/microsoft-pdb/tree/master/cvdump)
 
 CoInitializeWOWを呼び出したりすると`IThunkManager::IsIIDRequested`, `IThunkManager::IsCustom3216Proxy`, `IThunkManager::Release`, `OleThunkWOW::GetThunkManager`が呼ばれるのは確認できた
+
+```c
+/* ole32.pdb */
+OleInitializeWOW(IMalloc *vlpmalloc, OleThunkWOW *lpthk);
+```
+
+プロセス?スレッド?終了時には`OleThunkWOW::PrepareForCleanup`, `OleThunkWOW::GetAppCompatibilityFlags`
 ```c
 /* combase.pdb */
 /* olethk32.pdb: CThkMgr::* */
