@@ -15,9 +15,18 @@ combase.dll!CClassCache::CDllPathEntry::LoadDll(DLL_INSTANTIATION_PROPERTIES & d
 
 実際のプロトタイプは
 ```c
-HRESULT __stdcall LoadProcDll(OleThunkWOW *this, const wchar_t *path, HRESULT(__stdcall**ppfnGetClassObject)(REFCLSID, REFIID, void**), HRESULT(__stdcall**ppfnDllCanUnload)(), HINSTANCE *phDll);
+HRESULT __stdcall LoadProcDll(OleThunkWOW *this, const wchar_t *path, FARPROC16 *ppfnGetClassObject16, FARPROC16 *ppfnDllCanUnload16, HINSTANCE *phDll);
 ```
 と推測される
+
+`OleThunkWOW::CallGetClassObject`のunk引数に`OleThunkWOW::LoadProcDll`の`(*unk1)`が渡される
+
+`(*unk1) == NULL`ならば`onecore\com\combase\objact\dllcache.cxx(2127)\combase.dll!769C295F: (caller: 768ECD90) ReturnHr(1) tid(6c34) 800401F9 `
+
+多分GetProcAddress16(hInst, "DllGetClassObject")を入れるといい
+
+CallCanUnloadNowもおそらく同様
+
 
 ```c
 /* ole32.pdb */
@@ -48,7 +57,7 @@ typedef struct OleThunkWOWVtbl
     HRESULT(__stdcall *LoadProcDll)(OleThunkWOW *this, const wchar_t *path, unsigned int *unk1, unsigned int *unk2, unsigned int *unk3);
     HRESULT(__stdcall *UnLoadProcDll)(OleThunkWOW *this, HINSTANCE hInst);
     HRESULT(__stdcall *CallGetClassObject)(OleThunkWOW *this, unsigned int unk, REFCLSID rclsid, REFIID riid, void ** ppv);
-    HRESULT(__stdcall *CallCanUnloadNow)(OleThunkWOW *this, unsigned int hModule);
+    HRESULT(__stdcall *CallCanUnloadNow)(OleThunkWOW *this, unsigned int unk);
     HRESULT(__stdcall *GetThunkManager)(OleThunkWOW *this, IThunkManager **);
     HRESULT(__stdcall *WinExec16)(OleThunkWOW *this, const wchar_t *lpCmdLine, WORD nCmdShow);
     HWND (__stdcall *ConvertHwndToFullHwnd)(OleThunkWOW *this, HWND hWnd);
