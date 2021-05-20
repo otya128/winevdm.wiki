@@ -1,6 +1,8 @@
 from Microsoft Symbol Server
 Windows 10
 
+https://gist.github.com/otya128/ef78c2ee77b466394f6f4451bb0c03c0
+
 IDAでC header作ろうとしたけどなんかおかしいので[cvdump](https://github.com/microsoft/microsoft-pdb/tree/master/cvdump)
 
 CoInitializeWOWを呼び出したりすると`IThunkManager::IsIIDRequested`, `IThunkManager::IsCustom3216Proxy`, `IThunkManager::Release`, `OleThunkWOW::GetThunkManager`が呼ばれるのは確認できた
